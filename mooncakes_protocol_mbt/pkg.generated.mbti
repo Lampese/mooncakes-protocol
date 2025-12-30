@@ -1,0 +1,360 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/mooncakes_protocol"
+
+import(
+  "moonbitlang/core/json"
+)
+
+// Values
+pub fn build_all_search_entries(IndexNode, Map[String, PackageData]) -> Array[SearchEntry]
+
+pub fn build_node_map(IndexNode) -> Map[String, IndexNode]
+
+pub fn build_search_entries(PackageData, String) -> Array[SearchEntry]
+
+pub async fn[T : @json.FromJson] fetch_json(String) -> T
+
+pub async fn fetch_text(String) -> String
+
+pub fn find_node_by_path(IndexNode, String) -> IndexNode?
+
+pub fn format_docstring(String) -> String
+
+pub fn fuzzy_search(Array[SearchEntry], String, Int) -> Array[SearchEntry]
+
+pub fn get_all_package_paths(IndexNode) -> Array[String]
+
+pub fn get_child_packages(IndexNode) -> Array[PackageIndex]
+
+pub fn get_descendant_packages(IndexNode) -> Array[PackageIndex]
+
+pub async fn get_module_index(String) -> IndexNode
+
+pub async fn get_package_data(String) -> PackageData
+
+pub fn get_package_nodes(IndexNode) -> Array[(PackageIndex, String)]
+
+pub async fn get_recent_modules() -> Array[ModuleSummary]
+
+pub async fn get_resource(String) -> Resource
+
+pub async fn get_statistics() -> Statistics
+
+pub async fn get_user(String) -> UserInfo
+
+pub fn strip_html_tags(String) -> String
+
+pub fn stype_to_string(Stype) -> String
+
+pub fn traverse_module_index(IndexNode, (IndexNode, String) -> Unit) -> Unit
+
+pub fn type_path_to_string(TypePath) -> String
+
+// Errors
+pub(all) suberror HttpError {
+  NetworkError(String)
+  ParseError(String)
+  StatusError(code~ : Int, message~ : String)
+}
+pub impl Show for HttpError
+
+// Types and methods
+pub(all) struct ErrorDoc {
+  name : String
+  docstring : String
+  signature : String
+  loc : Loc
+  impls : Array[ImplDoc]
+}
+pub impl Eq for ErrorDoc
+pub impl Show for ErrorDoc
+pub impl ToJson for ErrorDoc
+pub impl @json.FromJson for ErrorDoc
+
+pub(all) struct FullModuleData {
+  path : String
+  resource : Resource
+  index : IndexNode
+  packages : Map[String, PackageData]
+}
+pub impl Eq for FullModuleData
+pub impl Show for FullModuleData
+pub impl ToJson for FullModuleData
+pub impl @json.FromJson for FullModuleData
+
+pub(all) struct ImplDoc {
+  self_ : Stype
+  trait_ : TypePath
+  methods : Array[ValueDoc]
+}
+pub impl Eq for ImplDoc
+pub impl Show for ImplDoc
+pub impl ToJson for ImplDoc
+pub impl @json.FromJson for ImplDoc
+
+pub(all) struct ImplIndex {
+  self_ : Stype
+  trait_ : TypePath
+  methods : Array[String]
+}
+pub impl Eq for ImplIndex
+pub impl Show for ImplIndex
+pub impl ToJson for ImplIndex
+pub impl @json.FromJson for ImplIndex
+
+pub(all) struct IndexNode {
+  name : String
+  pkg : PackageIndex?
+  childs : Array[IndexNode]
+}
+pub impl Eq for IndexNode
+pub impl Show for IndexNode
+pub impl ToJson for IndexNode
+pub impl @json.FromJson for IndexNode
+
+pub(all) struct Loc {
+  path : String
+  file : String
+  line : Int
+  column : Int
+}
+pub impl Eq for Loc
+pub impl Show for Loc
+pub impl ToJson for Loc
+pub impl @json.FromJson for Loc
+
+pub(all) struct MetaInfo {
+  name : String
+  version : String
+  license : String?
+  keywords : Array[String]
+  repository : String?
+}
+pub impl Eq for MetaInfo
+pub impl Show for MetaInfo
+pub impl ToJson for MetaInfo
+pub impl @json.FromJson for MetaInfo
+
+pub(all) struct MiscDoc {
+  name : String
+  impls : Array[ImplDoc]
+  methods : Array[ValueDoc]
+}
+pub impl Eq for MiscDoc
+pub impl Show for MiscDoc
+pub impl ToJson for MiscDoc
+pub impl @json.FromJson for MiscDoc
+
+pub(all) struct MiscIndex {
+  name : String
+  impls : Array[ImplIndex]
+  methods : Array[String]
+}
+pub impl Eq for MiscIndex
+pub impl Show for MiscIndex
+pub impl ToJson for MiscIndex
+pub impl @json.FromJson for MiscIndex
+
+pub(all) struct ModuleSummary {
+  name : String
+  version : String
+  license : String
+  repository : String
+  keywords : Array[String]
+  description : String
+  is_new : Bool
+  created_at : String
+}
+pub impl Eq for ModuleSummary
+pub impl Show for ModuleSummary
+pub impl ToJson for ModuleSummary
+pub impl @json.FromJson for ModuleSummary
+
+pub(all) struct MooncakesClient {
+  base_url : String
+  api_url : String
+}
+pub async fn MooncakesClient::get_full_module_data(Self, String) -> FullModuleData
+pub async fn MooncakesClient::get_module_index(Self, String) -> IndexNode
+pub async fn MooncakesClient::get_package_data(Self, String) -> PackageData
+pub async fn MooncakesClient::get_package_data_batch(Self, Array[String]) -> Map[String, PackageData]
+pub async fn MooncakesClient::get_readme(Self, String) -> String
+pub async fn MooncakesClient::get_recent_modules(Self) -> Array[ModuleSummary]
+pub async fn MooncakesClient::get_resource(Self, String) -> Resource
+pub async fn MooncakesClient::get_statistics(Self) -> Statistics
+pub async fn MooncakesClient::get_user(Self, String) -> UserInfo
+pub fn MooncakesClient::new() -> Self
+pub fn MooncakesClient::with_urls(base_url? : String, api_url? : String) -> Self
+
+pub(all) struct PackageData {
+  name : String
+  types : Array[TypeDoc]
+  traits : Array[TraitDoc]
+  type_aliases : Array[TypeAliasDoc]
+  errors : Array[ErrorDoc]
+  values : Array[ValueDoc]
+  misc : Array[MiscDoc]
+}
+pub impl Eq for PackageData
+pub impl Show for PackageData
+pub impl ToJson for PackageData
+pub impl @json.FromJson for PackageData
+
+pub(all) struct PackageIndex {
+  path : String
+  traits : Array[TraitIndex]
+  types : Array[TypeIndex]
+  type_aliases : Array[String]
+  values : Array[String]
+  misc : Array[MiscIndex]
+}
+pub impl Eq for PackageIndex
+pub impl Show for PackageIndex
+pub impl ToJson for PackageIndex
+pub impl @json.FromJson for PackageIndex
+
+pub(all) struct Resource {
+  kind : String
+  readme_content : String
+  meta_info : MetaInfo?
+  module_index : String?
+  package_data : String?
+  source_files : Array[String]?
+  module_path : String?
+}
+pub impl Eq for Resource
+pub impl Show for Resource
+pub impl ToJson for Resource
+pub impl @json.FromJson for Resource
+
+pub(all) struct SearchEntry {
+  name : String
+  path : String
+  kind : String
+  signature : String?
+}
+pub impl Eq for SearchEntry
+pub impl Show for SearchEntry
+pub impl ToJson for SearchEntry
+pub impl @json.FromJson for SearchEntry
+
+pub(all) struct Statistics {
+  total_modules : Int
+  total_packages : Int
+  total_lines : Int
+}
+pub impl Eq for Statistics
+pub impl Show for Statistics
+pub impl ToJson for Statistics
+pub impl @json.FromJson for Statistics
+
+pub(all) enum Stype {
+  Constr(constr~ : TypePath, arguments~ : Array[Stype])
+  Arrow(parameters~ : Array[Stype], return_type~ : Stype, error_type~ : Stype?, is_async~ : Bool)
+  Param(name~ : String)
+  Path(path~ : String, name~ : String)
+}
+pub impl Eq for Stype
+pub impl Show for Stype
+pub impl ToJson for Stype
+pub impl @json.FromJson for Stype
+
+pub(all) struct TraitDoc {
+  name : String
+  docstring : String
+  signature : String
+  loc : Loc
+  impls : Array[ImplDoc]
+  object_type_info : MiscDoc?
+}
+pub impl Eq for TraitDoc
+pub impl Show for TraitDoc
+pub impl ToJson for TraitDoc
+pub impl @json.FromJson for TraitDoc
+
+pub(all) struct TraitIndex {
+  name : String
+  impls : Array[ImplIndex]
+}
+pub impl Eq for TraitIndex
+pub impl Show for TraitIndex
+pub impl ToJson for TraitIndex
+pub impl @json.FromJson for TraitIndex
+
+pub(all) struct TypeAliasDoc {
+  name : String
+  docstring : String
+  signature : String
+  loc : Loc
+}
+pub impl Eq for TypeAliasDoc
+pub impl Show for TypeAliasDoc
+pub impl ToJson for TypeAliasDoc
+pub impl @json.FromJson for TypeAliasDoc
+
+pub(all) struct TypeDoc {
+  name : String
+  docstring : String
+  signature : String
+  loc : Loc
+  methods : Array[ValueDoc]
+  impls : Array[ImplDoc]
+}
+pub impl Eq for TypeDoc
+pub impl Show for TypeDoc
+pub impl ToJson for TypeDoc
+pub impl @json.FromJson for TypeDoc
+
+pub(all) struct TypeIndex {
+  name : String
+  impls : Array[ImplIndex]
+  methods : Array[String]
+}
+pub impl Eq for TypeIndex
+pub impl Show for TypeIndex
+pub impl ToJson for TypeIndex
+pub impl @json.FromJson for TypeIndex
+
+pub(all) struct TypePath {
+  path : String
+  name : String
+}
+pub impl Eq for TypePath
+pub impl Show for TypePath
+pub impl ToJson for TypePath
+pub impl @json.FromJson for TypePath
+
+pub(all) struct UserInfo {
+  username : String
+  avatar_url : String?
+  modules : Array[UserModule]
+}
+pub impl Eq for UserInfo
+pub impl Show for UserInfo
+pub impl ToJson for UserInfo
+pub impl @json.FromJson for UserInfo
+
+pub(all) struct UserModule {
+  name : String
+  version : String
+}
+pub impl Eq for UserModule
+pub impl Show for UserModule
+pub impl ToJson for UserModule
+pub impl @json.FromJson for UserModule
+
+pub(all) struct ValueDoc {
+  name : String
+  docstring : String
+  signature : String
+  loc : Loc
+}
+pub impl Eq for ValueDoc
+pub impl Show for ValueDoc
+pub impl ToJson for ValueDoc
+pub impl @json.FromJson for ValueDoc
+
+// Type aliases
+
+// Traits
+

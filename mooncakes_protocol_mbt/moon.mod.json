@@ -1,0 +1,13 @@
+{
+  "name": "Lampese/mooncakes_protocol",
+  "version": "0.1.0",
+  "deps": {
+    "moonbitlang/x": "0.4.38",
+    "moonbitlang/async": "0.15.0"
+  },
+  "readme": "README.mbt.md",
+  "repository": "https://github.com/user/mooncakes-protocol",
+  "keywords": ["mooncakes", "protocol", "api", "client"],
+  "preferred-target": "native",
+  "description": "Protocol library for accessing mooncakes.io content and package data"
+}
